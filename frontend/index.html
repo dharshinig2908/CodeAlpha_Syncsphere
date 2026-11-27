@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncSphere | Collaborate Together</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- REGISTER PAGE -->
+<section class="login-page" id="registerPage">
+    <div class="login-card">
+        <h1>🌿 SyncSphere</h1>
+        <p>Connect. Collaborate. Create.</p>
+
+        <h2>Create Account</h2>
+        <p>Join your collaboration workspace</p>
+
+        <input type="text" id="registerUsername"
+               placeholder="Enter your username">
+
+        <input type="email" id="registerEmail"
+               placeholder="Enter your email">
+
+        <input type="password" id="registerPassword"
+               placeholder="Create password">
+
+        <input type="password" id="confirmPassword"
+               placeholder="Confirm password">
+
+        <button onclick="registerUser()">Register</button>
+
+        <p id="registerMessage"></p>
+
+        <p>Already have an account?
+            <a href="#" onclick="showLogin(); return false;">Login</a>
+        </p>
+    </div>
+</section>
+
+<!-- LOGIN PAGE -->
+<section class="login-page" id="loginPage" style="display:none;">
+    <div class="login-card">
+        <h1>🌿 SyncSphere</h1>
+        <p>Connect. Collaborate. Create.</p>
+
+        <h2>Welcome Back!</h2>
+        <p>Sign in to your workspace</p>
+
+        <input type="email" id="loginEmail"
+               placeholder="Enter your email">
+
+        <input type="password" id="loginPassword"
+               placeholder="Enter your password">
+
+        <button onclick="loginUser()">Login</button>
+
+        <p id="loginMessage"></p>
+
+        <p>Don't have an account?
+            <a href="#" onclick="showRegister(); return false;">Register</a>
+        </p>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+<div class="app" id="dashboard" style="display:none;">
+
+    <aside class="sidebar">
+        <div class="logo">🌿 SyncSphere</div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav>
+            <a class="active" href="#">▦ Dashboard</a>
+            <a href="#meetings">◉ Meetings</a>
+            <a href="#chat">☏ Messages</a>
+            <a href="#files">▤ Shared Files</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+    <div class="profile">
+        <div class="avatar">D</div>
+        <div>
+            <strong id="sidebarUsername">User</strong>
+            <small>My Workspace</small>
+        </div>
+    </div>
+
+    <button class="logout-btn" onclick="logoutUser()">
+        ↪ Logout
+    </button>
+</div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back! Ready to collaborate?</p>
+            </div>
+
+            <div class="top-actions">
+                <span class="online">● Online</span>
+                <div class="avatar">D</div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <span class="tag">YOUR COLLABORATION SPACE</span>
+                <h1>Connect. Collaborate.<br><span>Create.</span></h1>
+                <p>Bring your team together in one smart workspace.</p>
+
+                <button class="primary-btn" onclick="createMeeting()">
+                    + Create New Meeting
+                </button>
+            </div>
+
+            <div class="welcome-icon">🌐</div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>📹</span>
+                <h3 id="meetingCount">0</h3>
+                <p>Total Meetings</p>
+            </div>
+
+            <div class="stat-card">
+                <span>👥</span>
+                <h3>12</h3>
+                <p>Team Members</p>
+            </div>
+
+            <div class="stat-card">
+                <span>📁</span>
+                <h3>08</h3>
+                <p>Shared Files</p>
+            </div>
+        </section>
+
+        <!-- MEETING ROOMS -->
+        <section class="meeting-section" id="meetings">
+            <div class="section-heading">
+                <div>
+                    <h2>Meeting Rooms</h2>
+                    <p>Start a meeting or join your team.</p>
+                </div>
+            </div>
+
+            <div class="meeting-grid">
+                <div class="meeting-card">
+                    <div class="card-icon">🎥</div>
+                    <h3>Create a Room</h3>
+                    <p>Start a new collaboration session.</p>
+                    <button class="primary-btn" onclick="createMeeting()">
+                        Create Room
+                    </button>
+                </div>
+
+                <div class="meeting-card">
+                    <div class="card-icon">🔗</div>
+                    <h3>Join a Room</h3>
+                    <p>Enter a room ID to join your team.</p>
+                    <input id="roomInput" placeholder="Enter Room ID">
+                    <button class="secondary-btn" onclick="joinMeeting()">
+                        Join Meeting
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIDEO MEETING -->
+<section class="video-section" id="videoMeeting">
+    <h2>🎥 SyncSphere Video Meeting</h2>
+    <p>Connect with your team using camera and microphone.</p>
+
+    <input
+        type="text"
+        id="videoRoomId"
+        placeholder="Enter your meeting Room ID"
+    >
+
+    <div class="video-grid">
+        <div class="video-card">
+            <video id="localVideo" autoplay playsinline muted></video>
+            <p>You</p>
+        </div>
+
+        <div class="video-card">
+            <video id="remoteVideo" autoplay playsinline></video>
+            <p>Participant</p>
+        </div>
+    </div>
+
+    <div class="video-controls">
+        <button onclick="startCamera()">📹 Camera</button>
+        <button onclick="toggleMicrophone()">🎤 Microphone</button>
+        <button onclick="toggleScreenShare()">🖥️ Share Screen</button>
+        <button onclick="leaveVideoMeeting()">🚪 Leave Meeting</button>
+    </div>
+
+    <p id="videoStatus">Camera not started.</p>
+</section>
+
+        <!-- COLLABORATION TOOLS -->
+        <section class="tools-section">
+            <h2>Collaboration Tools</h2>
+
+            <div class="tools-grid">
+                <div class="tool-card" id="chat">
+                    <span>💬</span>
+                    <h3>Live Chat</h3>
+                    <p>Communicate instantly.</p>
+                </div>
+
+                <div class="tool-card" id="files">
+                    <span>📂</span>
+                    <h3>File Sharing</h3>
+                    <p>Share your documents.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE CHAT -->
+        <section class="chat-section" id="chatSection">
+            <h2>SyncSphere Live Chat</h2>
+
+            <input type="text" id="username"
+                   placeholder="Enter your username">
+
+            <input type="text" id="roomId"
+                   placeholder="Enter meeting Room ID">
+
+            <button onclick="connectChat()">Join Chat</button>
+
+            <div id="chatMessages"></div>
+
+            <div class="chat-input">
+                <input type="text" id="messageInput"
+                       placeholder="Type your message...">
+
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </section>
+
+        <!-- FILE SHARING -->
+        <section class="chat-section" id="fileSharing">
+            <h2>📁 File Sharing</h2>
+            <p>Share documents with your meeting participants.</p>
+
+            <input type="text" id="fileRoomId"
+                   placeholder="Enter Meeting Room ID">
+
+            <input type="file" id="sharedFile"
+                   accept=".pdf,.txt,.doc,.docx,.png,.jpg,.jpeg">
+
+            <button onclick="uploadFile()">Upload File</button>
+
+            <div id="uploadStatus"></div>
+        </section>
+
+        <footer>
+            © 2026 SyncSphere. Connect. Collaborate. Create.
+        </footer>
+
+    </main>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
